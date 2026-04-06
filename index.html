@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Password Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="index.css" />
+  </head>
+  <body>
+
+    <div class="wrapper">
+      <div class="card">
+
+        <h1 class="title">Generate a<br /><span>random password</span></h1>
+        <p class="version-tag">— Slider Version</p>
+        <p class="subtitle">Never use an insecure password again.</p>
+
+        <!-- Length slider -->
+        <div class="length-row">
+          <span class="length-label">LENGTH</span>
+          <input type="range" class="length-slider" id="lengthSlider" min="8" max="40" value="15" />
+          <span class="length-val" id="lengthVal">15</span>
+        </div>
+
+        <!-- Toggles -->
+        <div class="toggles">
+          <div class="toggle-btn active" id="toggleNumbers">
+            <span class="toggle-icon">🔢</span>
+            <span>Numbers</span>
+            <div class="toggle-dot"></div>
+          </div>
+          <div class="toggle-btn active" id="toggleSymbols">
+            <span class="toggle-icon">✦</span>
+            <span>Symbols</span>
+            <div class="toggle-dot"></div>
+          </div>
+        </div>
+
+        <!-- Generate button -->
+        <button class="gen-btn" id="generateBtn">Generate passwords</button>
+
+        <div class="divider"></div>
+
+        <!-- Password output boxes -->
+        <div class="pw-grid">
+          <div class="pw-box" id="box1" onclick="copyPassword(0)">
+            <div class="pw-label">Password 1</div>
+            <div class="pw-text" id="pw1">—</div>
+            <span class="pw-hint">click to copy</span>
+          </div>
+          <div class="pw-box" id="box2" onclick="copyPassword(1)">
+            <div class="pw-label">Password 2</div>
+            <div class="pw-text" id="pw2">—</div>
+            <span class="pw-hint">click to copy</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Toast notification -->
+    <div class="toast" id="toast">Copied!</div>
+
+    <script src="index.js"></script>
+  </body>
+</html>
